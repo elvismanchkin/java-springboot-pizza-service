@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: reactive-pizza-service-local
+  r2dbc:
+    url: r2dbc:h2:mem:///pizza_db;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password: 
+    initialization:
+      enabled: true
+  sql:
+    init:
+      mode: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+      base-path: /actuator
+      path-mapping:
+        prometheus: metrics
+  health:
+    rabbit:
+      enabled: false
+
+logging:
+  level:
+    root: INFO
